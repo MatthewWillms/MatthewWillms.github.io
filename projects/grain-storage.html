@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grain Storage Inventory Display | Matthew Willms</title>
+
+    <meta name="description"
+          content="An independent software development project integrating agricultural inventory data with an interactive grain storage display.">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Matthew Willms</h1>
+        <p>Computer Information Technology Portfolio</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../programming.html">Programming</a>
+        <a href="../projects.html" aria-current="page">Projects</a>
+        <a href="../experience.html">Experience</a>
+    </nav>
+
+    <main>
+
+        <h1>Grain Storage Inventory Display</h1>
+
+        <!-- Project Overview -->
+        <section id="overview">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                <strong>Project Type:</strong>
+                Independent Software Development
+            </p>
+
+            <p>
+                <strong>Development Status:</strong>
+                Ongoing Development
+            </p>
+
+            <p>
+                <strong>Technologies:</strong>
+                C#, Blazor Server, Node.js, JavaScript,
+                PostgreSQL, Supabase, HTML, CSS
+            </p>
+
+            <p>
+                The Grain Storage Inventory Display is an independently
+                developed application designed to provide a visual
+                representation of agricultural seed inventory across
+                multiple storage locations.
+            </p>
+
+            <p>
+                The application combines inventory information from
+                an existing inventory management system with an
+                interactive overhead layout of grain bins and
+                storage bags. This allows users to identify storage
+                locations, view inventory details, and navigate
+                between different storage yards.
+            </p>
+
+            <p>
+                The project has provided an opportunity to explore
+                full-stack application development, database
+                integration, and the design of software intended
+                for practical operational use.
+            </p>
+
+        </section>
+
+        <!-- Problem and Objectives -->
+        <section id="objectives">
+
+            <h2>Problem and Objectives</h2>
+
+            <p>
+                Agricultural seed inventory may be distributed
+                across numerous grain bins, storage bags, and
+                separate storage yards. Although inventory
+                management software provides information about
+                quantities and locations, it does not necessarily
+                provide a visual representation of the physical
+                storage layout.
+            </p>
+
+            <p>
+                The objective of this project is to make inventory
+                information easier to interpret by connecting
+                existing inventory records to an interactive
+                representation of the storage facilities.
+            </p>
+
+            <h3>Primary Objectives</h3>
+
+            <ul>
+                <li>
+                    Display grain bins and storage bags on
+                    interactive overhead yard layouts.
+                </li>
+
+                <li>
+                    Retrieve inventory information from an
+                    existing inventory management platform.
+                </li>
+
+                <li>
+                    Allow users to view inventory details
+                    associated with individual storage locations.
+                </li>
+
+                <li>
+                    Support multiple storage yards within
+                    a single application.
+                </li>
+
+                <li>
+                    Provide filtering and selection tools
+                    to simplify inventory navigation.
+                </li>
+
+                <li>
+                    Maintain access to previously retrieved
+                    information during temporary connectivity
+                    interruptions.
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- System Architecture -->
+        <section id="architecture">
+
+            <h2>Technologies and System Architecture</h2>
+
+            <p>
+                The application uses several technologies
+                working together to retrieve, process, store,
+                and display inventory information.
+            </p>
+
+            <h3>Application Framework</h3>
+
+            <p>
+                The user interface is developed using
+                Blazor Server and C#. Razor components
+                provide interactive application pages,
+                while dedicated services manage inventory
+                information, user selections, and shared
+                application state.
+            </p>
+
+            <h3>Inventory Synchronization</h3>
+
+            <p>
+                A Node.js synchronization process retrieves
+                inventory information from the Clearly
+                Inventory API and updates records stored
+                in a PostgreSQL database hosted through
+                Supabase.
+            </p>
+
+            <p>
+                The Blazor application accesses this
+                database to retrieve inventory information
+                for display within the application.
+                This approach separates external data
+                synchronization from the user interface.
+            </p>
+
+            <h3>Offline Data Availability</h3>
+
+            <p>
+                To improve reliability, the application
+                maintains a local inventory cache and
+                saves a JSON snapshot of successfully
+                retrieved inventory information.
+            </p>
+
+            <p>
+                If the database becomes unavailable,
+                the application can continue displaying
+                previously retrieved inventory data
+                rather than immediately losing access
+                to the information.
+            </p>
+
+            <!-- Architecture Diagram Placeholder -->
+            <figure>
+
+                <!--
+                Add a simplified architecture diagram here.
+
+                Suggested path:
+                ../assets/images/storage-display/system-architecture.png
+                -->
+
+                <figcaption>
+                    System architecture showing inventory synchronization,
+                    database storage, and application data flow.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- Key Features -->
+        <section id="features">
+
+            <h2>Key Features</h2>
+
+            <h3>Interactive Storage Maps</h3>
+
+            <p>
+                Storage yards are represented through
+                overhead layouts containing interactive
+                grain bins and storage bags.
+            </p>
+
+            <p>
+                Each storage item can be associated with
+                inventory information such as crop,
+                variety, seed classification, quantity,
+                and storage location.
+            </p>
+
+            <!-- Storage Map Screenshot Placeholder -->
+            <figure>
+
+                <!--
+                Suggested image:
+                ../assets/images/storage-display/storage-map.png
+                -->
+
+                <figcaption>
+                    Interactive storage map displaying grain bins
+                    and associated inventory information.
+                </figcaption>
+
+            </figure>
+
+            <h3>Map and Control Interfaces</h3>
+
+            <p>
+                The application includes separate map
+                and control interfaces designed to
+                work together.
+            </p>
+
+            <p>
+                Selecting an item within the control
+                interface updates the corresponding
+                selection on the map. Inventory filters
+                and yard selections are also synchronized
+                between the interfaces.
+            </p>
+
+            <!-- Control Interface Screenshot Placeholder -->
+            <figure>
+
+                <!--
+                Suggested image:
+                ../assets/images/storage-display/control-view.png
+                -->
+
+                <figcaption>
+                    Control interface used to navigate storage
+                    locations and review inventory details.
+                </figcaption>
+
+            </figure>
+
+            <h3>Inventory Filtering</h3>
+
+            <p>
+                Inventory filtering allows users to narrow
+                the displayed information based on
+                characteristics such as crop, variety,
+                and storage location.
+            </p>
+
+            <h3>Transaction History</h3>
+
+            <p>
+                The application includes a history
+                interface that retrieves transaction
+                information from the inventory system.
+                This provides additional context about
+                inventory changes associated with
+                individual storage locations.
+            </p>
+
+            <h3>Administrative Layout Management</h3>
+
+            <p>
+                Administrative tools allow storage
+                layouts to be adjusted by positioning
+                and resizing bins, bags, and labels
+                within the yard display.
+            </p>
+
+        </section>
+
+        <!-- Development Process -->
+        <section id="development">
+
+            <h2>Development Process</h2>
+
+            <p>
+                Development began by identifying the
+                operational information that needed
+                to be displayed and determining how
+                inventory records could be associated
+                with physical storage locations.
+            </p>
+
+            <p>
+                The application was developed
+                incrementally, beginning with
+                storage layout functionality and
+                expanding to include inventory
+                synchronization, database integration,
+                shared application state, filtering,
+                and transaction history.
+            </p>
+
+            <p>
+                Testing and refinement have been
+                important throughout development,
+                particularly when integrating
+                components that depend on external
+                services or shared application data.
+            </p>
+
+        </section>
+
+        <!-- Challenges and Solutions -->
+        <section id="challenges">
+
+            <h2>Challenges and Solutions</h2>
+
+            <h3>Integrating External Inventory Data</h3>
+
+            <p>
+                One challenge involved connecting
+                inventory records from an external
+                platform to storage locations
+                represented within the application.
+            </p>
+
+            <p>
+                A dedicated synchronization process
+                and database layer were introduced
+                to manage inventory information
+                separately from the interactive
+                display components.
+            </p>
+
+            <h3>Maintaining Consistent Application State</h3>
+
+            <p>
+                Because the application includes
+                multiple interfaces, user selections
+                and inventory filters must remain
+                consistent between components.
+            </p>
+
+            <p>
+                Shared application services were
+                implemented to maintain selection
+                information and notify components
+                when relevant state changes occur.
+            </p>
+
+            <h3>Handling Connectivity Interruptions</h3>
+
+            <p>
+                The application depends on external
+                inventory information, creating
+                potential interruptions when
+                database connectivity is unavailable.
+            </p>
+
+            <p>
+                Local caching and saved inventory
+                snapshots provide a fallback
+                mechanism that allows previously
+                retrieved information to remain
+                available.
+            </p>
+
+        </section>
+
+        <!-- My Role -->
+        <section id="role">
+
+            <h2>My Role and Development Approach</h2>
+
+            <p>
+                This is an independently directed
+                project. My responsibilities include
+                defining requirements, planning
+                application functionality, evaluating
+                design decisions, integrating
+                components, testing features,
+                and troubleshooting issues.
+            </p>
+
+            <h3>AI-Assisted Development</h3>
+
+            <p>
+                AI-assisted development tools were used throughout
+                the project to support code generation,
+                troubleshooting, and implementation.
+                My involvement focused on defining requirements,
+                directing application design, evaluating proposed
+                solutions, integrating components, and testing
+                and refining functionality to meet operational needs.
+            </p>
+
+            <p>
+                This approach provided opportunities to develop
+                my understanding of application architecture,
+                systems integration, and debugging while working
+                with technologies beyond my existing experience.
+            </p>
+
+        </section>
+
+        <!-- Results and Future Development -->
+        <section id="results">
+
+            <h2>Results and Future Development</h2>
+
+            <p>
+                The application currently provides
+                interactive storage layouts,
+                inventory synchronization,
+                filtering, shared selection
+                management, transaction history,
+                and cached inventory availability.
+            </p>
+
+            <p>
+                Continued development is focused
+                on refining application reliability,
+                improving the user experience,
+                and preparing the system for
+                practical deployment.
+            </p>
+
+            <p>
+                A planned deployment involves
+                running the application locally
+                on a Raspberry Pi 5 with two
+                displays, allowing the storage
+                map and control interface to
+                be viewed separately.
+            </p>
+
+        </section>
+
+        <!-- Navigation -->
+        <section>
+
+            <p>
+                <a href="../projects.html">
+                    Back to Projects
+                </a>
+            </p>
+
+            <p>
+                <a href="../programming.html#grain-storage-code">
+                    View Related Programming Examples
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Matthew Willms</p>
+    </footer>
+
+</body>
+
+</html>

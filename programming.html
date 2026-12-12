@@ -33,6 +33,7 @@
 
         <h1>Programming Work Samples</h1>
 
+        <!-- Introduction -->
         <section>
             <h2>Introduction</h2>
 
@@ -50,7 +51,7 @@
             </p>
         </section>
 
-        <!-- Grain Storage Display -->
+        <!-- Grain Storage Inventory Display -->
         <section id="grain-storage-code">
 
             <h2>Grain Storage Inventory Display</h2>
@@ -72,41 +73,164 @@
 
             <h3>Selected Code Examples</h3>
 
+            <!-- Inventory Service Example -->
             <details>
-                <summary>Inventory Service — Data Management</summary>
+                <summary>Inventory Service — Caching and Offline Fallback</summary>
 
                 <p>
-                    This service manages inventory retrieval and
-                    supports the application's caching and fallback
-                    functionality.
+                    This method retrieves inventory data from Supabase while
+                    maintaining a local cache to reduce unnecessary requests.
+                    When the database is unavailable, the application attempts
+                    to use previously retrieved inventory or a locally saved
+                    JSON snapshot.
                 </p>
 
-                <pre><code class="language-csharp">
-<!-- C# excerpt will go here -->
-                </code></pre>
+                <pre><code class="language-csharp">public async Task&lt;List&lt;ActiveInventoryItem&gt;&gt; GetActiveInventoryAsync(
+    bool forceRefresh = false)
+{
+    bool cacheExpired =
+        DateTime.Now - lastInventoryRefresh &gt; cacheDuration;
+
+    if (!forceRefresh &amp;&amp;
+        activeInventoryCache != null &amp;&amp;
+        !cacheExpired)
+    {
+        return activeInventoryCache;
+    }
+
+    try
+    {
+        var response = await _supabase
+            .From&lt;ActiveInventoryItem&gt;()
+            .Get();
+
+        activeInventoryCache = response.Models;
+        lastInventoryRefresh = DateTime.Now;
+        IsUsingCachedInventory = false;
+        hasLoggedBackendUnavailable = false;
+
+        SaveInventorySnapshot(activeInventoryCache);
+
+        return activeInventoryCache;
+    }
+    catch (Exception ex)
+    {
+        if (!hasLoggedBackendUnavailable)
+        {
+            Console.WriteLine($"Inventory backend unavailable: {ex.Message}");
+            hasLoggedBackendUnavailable = true;
+        }
+
+        IsUsingCachedInventory = true;
+
+        if (activeInventoryCache != null)
+        {
+            return activeInventoryCache;
+        }
+
+        activeInventoryCache = LoadInventorySnapshot();
+        lastInventoryRefresh = DateTime.Now;
+
+        return activeInventoryCache;
+    }
+}</code></pre>
 
             </details>
 
-            <details>
-                <summary>Application State Management</summary>
-
-                <p>
-                    Supporting services maintain consistent application
-                    behaviour between the map and control interfaces.
-                </p>
-
-                <pre><code class="language-csharp">
-<!-- Optional C# excerpt will go here -->
-                </code></pre>
-
-            </details>
-
-            <h3>Competencies Demonstrated</h3>
+            <h3>Programming Concepts Demonstrated</h3>
 
             <p>
-                Application programming, data management, systems
-                integration, troubleshooting, and technical
-                problem-solving.
+                This example demonstrates asynchronous data retrieval using
+                async and await, conditional logic for cache management,
+                and exception handling for unavailable services.
+            </p>
+
+            <p>
+                It also illustrates how application reliability can be
+                improved through local data persistence and fallback
+                mechanisms, allowing previously retrieved information
+                to remain accessible when the primary data source
+                cannot be reached.
+            </p>
+
+            <!-- Selection Service Example -->
+            <details>
+                <summary>Selection Service — Shared Application State</summary>
+
+                <p>
+                    This service maintains the currently selected storage item
+                    and notifies subscribed components when the selection changes.
+                    It allows the map and control interfaces to respond
+                    consistently to user interactions.
+                </p>
+
+                <pre><code class="language-csharp">public class SelectionService
+{
+    public int? SelectedBinId { get; private set; }
+    public int? SelectedLabelId { get; private set; }
+    public int? SelectedGrainBagId { get; private set; }
+
+    public bool HasSelection =&gt;
+        SelectedBinId != null ||
+        SelectedLabelId != null ||
+        SelectedGrainBagId != null;
+
+    public string SelectedType { get; private set; } = "";
+
+    public event Action? OnSelectionChanged;
+
+    public void SelectBin(int binId)
+    {
+        SelectedBinId = binId;
+        SelectedLabelId = null;
+        SelectedGrainBagId = null;
+        SelectedType = "Bin";
+
+        OnSelectionChanged?.Invoke();
+    }
+
+    public void SelectGrainBag(int bagId)
+    {
+        SelectedGrainBagId = bagId;
+        SelectedBinId = null;
+        SelectedLabelId = null;
+        SelectedType = "GrainBag";
+
+        OnSelectionChanged?.Invoke();
+    }
+
+    public void ClearSelection()
+    {
+        SelectedBinId = null;
+        SelectedLabelId = null;
+        SelectedGrainBagId = null;
+        SelectedType = "";
+
+        OnSelectionChanged?.Invoke();
+    }
+}</code></pre>
+
+                <p>
+                    Selected methods from SelectionService.cs.
+                    The complete service also supports label selection
+                    and switching between storage yards.
+                </p>
+
+            </details>
+
+            <h3>Application State Management</h3>
+
+            <p>
+                This example demonstrates the use of encapsulation,
+                nullable properties, and event-driven programming
+                to manage shared application state.
+            </p>
+
+            <p>
+                By maintaining selection information within a
+                dedicated service, different application components
+                can respond to the same user interactions without
+                independently managing conflicting selection values.
             </p>
 
             <p>
@@ -117,7 +241,7 @@
 
         </section>
 
-        <!-- Connect Four -->
+        <!-- Java Connect Four -->
         <section id="connect-four">
 
             <h2>Java Connect Four</h2>
@@ -126,7 +250,9 @@
 
             <p>
                 This academic programming project involved developing
-                a graphical Connect Four game using Java Swing.
+                a three-player, Connect Four-style game using Java Swing.
+                The application features an interactive 8×8 grid,
+                selectable player colors, and automated win detection.
             </p>
 
             <p>
@@ -157,27 +283,89 @@
 
             <h3>Selected Code Example</h3>
 
+            <!-- Win Detection Algorithm -->
             <details>
                 <summary>Win-Detection Algorithm</summary>
 
                 <p>
-                    This algorithm checks the game board for winning
-                    combinations across horizontal, vertical,
-                    and diagonal directions.
+                    This method evaluates the 8×8 game board to determine
+                    whether the active player has achieved four consecutive
+                    pieces horizontally, vertically, or diagonally.
+                    Nested loops examine valid starting positions while
+                    maintaining array boundaries.
                 </p>
 
-                <pre><code class="language-java">
-<!-- Java excerpt will go here -->
-                </code></pre>
+                <pre><code class="language-java">private boolean checkForWin(int player) {
+
+    // Horizontal check
+    for (int r = 0; r &lt; 8; r++) {
+        for (int c = 0; c &lt;= 8 - 4; c++) {
+            if (board[r][c] == player &amp;&amp;
+                board[r][c + 1] == player &amp;&amp;
+                board[r][c + 2] == player &amp;&amp;
+                board[r][c + 3] == player) {
+                return true;
+            }
+        }
+    }
+
+    // Vertical check
+    for (int c = 0; c &lt; 8; c++) {
+        for (int r = 0; r &lt;= 8 - 4; r++) {
+            if (board[r][c] == player &amp;&amp;
+                board[r + 1][c] == player &amp;&amp;
+                board[r + 2][c] == player &amp;&amp;
+                board[r + 3][c] == player) {
+                return true;
+            }
+        }
+    }
+
+    // Diagonal down-right check
+    for (int r = 0; r &lt;= 8 - 4; r++) {
+        for (int c = 0; c &lt;= 8 - 4; c++) {
+            if (board[r][c] == player &amp;&amp;
+                board[r + 1][c + 1] == player &amp;&amp;
+                board[r + 2][c + 2] == player &amp;&amp;
+                board[r + 3][c + 3] == player) {
+                return true;
+            }
+        }
+    }
+
+    // Diagonal down-left check
+    for (int r = 0; r &lt;= 8 - 4; r++) {
+        for (int c = 3; c &lt; 8; c++) {
+            if (board[r][c] == player &amp;&amp;
+                board[r + 1][c - 1] == player &amp;&amp;
+                board[r + 2][c - 2] == player &amp;&amp;
+                board[r + 3][c - 3] == player) {
+                return true;
+            }
+        }
+    }
+
+    // No winning combination found
+    return false;
+}</code></pre>
 
             </details>
 
-            <h3>Competencies Demonstrated</h3>
+            <h3>Algorithm Design</h3>
 
             <p>
-                Object-oriented programming, arrays, algorithmic
-                thinking, logical problem-solving, and graphical
-                user interface development.
+                The win-detection algorithm uses nested loops to examine
+                consecutive positions within a two-dimensional array.
+                Each direction requires different row and column offsets,
+                with loop boundaries preventing invalid array access.
+            </p>
+
+            <p>
+                Developing and refining this logic reinforced my
+                understanding of array indexing, conditional statements,
+                iteration, and debugging. The algorithm also demonstrates
+                how numerical game logic can operate independently of
+                the graphical interface.
             </p>
 
         </section>
@@ -189,4 +377,5 @@
     </footer>
 
 </body>
+
 </html>

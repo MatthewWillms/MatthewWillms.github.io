@@ -67,3 +67,109 @@ footer {
     color: white;
 }
 
+/* Expandable Code Examples */
+
+details {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    list-style: none;
+}
+
+/* Hide the default dropdown arrow */
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom dropdown arrow */
+
+summary::before {
+    content: "▶";
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate the arrow when expanded */
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* View Code / Hide Code indicator */
+
+summary::after {
+    content: "View Code";
+    margin-left: auto;
+    padding: 4px 10px;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+/* Update indicator when expanded */
+
+details[open] summary::after {
+    content: "Hide Code";
+}
+
+/* Hover feedback */
+
+summary:hover {
+    color: #444;
+}
+
+summary:hover::after {
+    background-color: #ddd;
+}
+
+/* Keyboard accessibility */
+
+summary:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+}
+
+/* Code Display */
+
+pre {
+    padding: 15px;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    overflow-x: auto;
+    line-height: 1.5;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+}
+
+/* Images */
+
+figure {
+    margin: 20px 0;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #555;
+}

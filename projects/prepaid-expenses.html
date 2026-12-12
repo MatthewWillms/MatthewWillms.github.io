@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PACE | Matthew Willms</title>
+
+    <meta name="description"
+          content="PACE — a client-based systems analysis and design project for multi-company prepaid expense management.">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Matthew Willms</h1>
+        <p>Computer Information Technology Portfolio</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html">Résumé</a>
+        <a href="../programming.html">Programming</a>
+        <a href="../projects.html" aria-current="page">Projects</a>
+        <a href="../experience.html">Experience</a>
+    </nav>
+
+    <main>
+
+        <h1>PACE</h1>
+        <p>Prepaid Amortization Control Environment</p>
+
+        <!-- Project Overview -->
+        <section id="overview">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                <strong>Project Type:</strong>
+                Academic Team Project — Client-Based Systems Analysis and Design
+            </p>
+
+            <p>
+                <strong>Client:</strong>
+                Plain Solutions
+            </p>
+
+            <p>
+                <strong>Team Size:</strong>
+                Five Members
+            </p>
+
+            <p>
+                <strong>Development Status:</strong>
+                Analysis and Design Phase Completed
+            </p>
+
+            <p>
+                <strong>Technologies and Tools:</strong>
+                SQL Server Express, Web Application Design,
+                UML, Data Flow Diagrams, draw.io, GanttProject
+            </p>
+
+            <p>
+                PACE is a proposed web-based application designed
+                to improve the management of prepaid expenses
+                across multiple companies.
+            </p>
+
+            <p>
+                The project was undertaken as part of the
+                Computer Information Technology program at
+                Lethbridge Polytechnic, providing practical
+                experience with client-based systems analysis,
+                collaborative planning, and software design.
+            </p>
+
+            <p>
+                I selected this project because it demonstrates
+                the importance of understanding business
+                requirements and establishing a structured
+                system design before beginning implementation.
+            </p>
+
+        </section>
+
+        <!-- Business Problem -->
+        <section id="problem">
+
+            <h2>Business Problem</h2>
+
+            <p>
+                Plain Solutions manages prepaid expenses for
+                approximately 32 companies using an existing
+                spreadsheet-based process.
+            </p>
+
+            <p>
+                Prepaid expenses must be tracked across
+                accounting periods, with amortization
+                calculated and corresponding journal entries
+                prepared as part of the month-end process.
+            </p>
+
+            <p>
+                Managing this information through spreadsheets
+                creates opportunities for improved consistency,
+                automation, data organization, and reporting.
+            </p>
+
+            <p>
+                The proposed system aims to address these
+                opportunities through a centralized application
+                designed around the client's existing
+                accounting workflows.
+            </p>
+
+        </section>
+
+        <!-- Project Objectives -->
+        <section id="objectives">
+
+            <h2>Project Objectives</h2>
+
+            <ul>
+                <li>
+                    Centralize prepaid expense information
+                    across multiple companies.
+                </li>
+
+                <li>
+                    Automate monthly amortization calculations.
+                </li>
+
+                <li>
+                    Support the preparation of month-end
+                    journal entries.
+                </li>
+
+                <li>
+                    Maintain prepaid expense information
+                    across multiple fiscal years.
+                </li>
+
+                <li>
+                    Support policy renewals and identify
+                    expenses approaching the end of their
+                    amortization periods.
+                </li>
+
+                <li>
+                    Generate reports to support financial
+                    statement preparation.
+                </li>
+
+                <li>
+                    Provide controlled access through
+                    user authentication and administrative
+                    functionality.
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Requirements Analysis -->
+        <section id="requirements">
+
+            <h2>Requirements Analysis</h2>
+
+            <p>
+                Requirements were established through client
+                meetings, examination of existing processes,
+                and collaborative analysis within the
+                project team.
+            </p>
+
+            <p>
+                The requirements were organized into business,
+                user, functional, non-functional, and technical
+                requirements to establish a clear understanding
+                of the proposed system.
+            </p>
+
+            <p>
+                Additional consideration was given to user
+                roles, business policies, project scope,
+                technical feasibility, and organizational
+                requirements.
+            </p>
+
+            <p>
+                This process helped establish a foundation
+                for subsequent modeling and design activities
+                while identifying areas requiring further
+                clarification from the client.
+            </p>
+
+        </section>
+
+        <!-- Current System Analysis -->
+        <section id="current-system">
+
+            <h2>Current System Analysis</h2>
+
+            <p>
+                The existing spreadsheet-based system was
+                analyzed to understand how prepaid expense
+                information is recorded, maintained,
+                processed, and reported.
+            </p>
+
+            <p>
+                Current system modeling included use cases,
+                context diagrams, Level 0 data flow diagrams,
+                CRUD analysis, and an examination of
+                existing system outputs.
+            </p>
+
+            <p>
+                These models helped identify the relationships
+                between business processes, external entities,
+                and data storage while establishing a
+                reference for the proposed system.
+            </p>
+
+            <!-- Current System Diagram -->
+            <figure>
+                <a href="../assets/images/prepaid-expenses/current-system-dfd.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img src="../assets/images/prepaid-expenses/current-system-dfd.png"
+                         alt="Current system Level 0 data flow diagram"
+                         loading="lazy">
+                </a>
+
+                <figcaption>
+                    Current system Level 0 data flow diagram illustrating
+                    expense record maintenance, amortization calculations,
+                    journal entry preparation, and financial reporting.
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <!-- Proposed System Design -->
+        <section id="proposed-system">
+
+            <h2>Proposed System Design</h2>
+
+            <p>
+                The proposed system consists of a centralized
+                web application supported by a SQL Server
+                Express relational database.
+            </p>
+
+            <p>
+                Users would be able to navigate between
+                companies, maintain prepaid expense records,
+                calculate amortization, generate month-end
+                journal entries, and produce financial reports.
+            </p>
+
+            <h3>Process Modeling</h3>
+
+            <p>
+                Proposed system models were developed to
+                represent the intended functionality,
+                interactions, and flow of information
+                within the application.
+            </p>
+
+            <p>
+                These models included UML use case diagrams,
+                sequence diagrams, and data flow diagrams.
+                Sequence diagrams were used to examine
+                important processes such as creating prepaid
+                expenses, generating month-end journal
+                entries, and performing fiscal year rollover.
+            </p>
+
+            <!-- Proposed System Use Case Diagram -->
+            <figure>
+                <a href="../assets/images/prepaid-expenses/proposed-use-case.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img src="../assets/images/prepaid-expenses/proposed-use-case.png"
+                         alt="Proposed system UML use case diagram"
+                         loading="lazy">
+                </a>
+
+                <figcaption>
+                    Proposed system UML use case diagram illustrating
+                    application functionality and the responsibilities
+                    of accounting staff and administrators.
+                </figcaption>
+            </figure>
+
+            <h3>Database Design</h3>
+
+            <p>
+                Relational database modeling was used to
+                establish the relationships between companies,
+                prepaid expenses, general ledger accounts,
+                and associated accounting information.
+            </p>
+
+            <p>
+                The database design supports the organization
+                of financial records while maintaining
+                relationships between the information required
+                for expense tracking and amortization.
+            </p>
+
+            <!-- Proposed Entity Relationship Diagram -->
+            <figure>
+                <a href="../assets/images/prepaid-expenses/proposed-erd.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img src="../assets/images/prepaid-expenses/proposed-erd.png"
+                         alt="Proposed relational database entity relationship diagram for PACE"
+                         loading="lazy">
+                </a>
+
+                <figcaption>
+                    Proposed entity relationship diagram illustrating
+                    the organization of prepaid expenses, companies,
+                    general ledger accounts, amortization records,
+                    journal entries, and user access information.
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <!-- Project Management -->
+        <section id="management">
+
+            <h2>Project Management</h2>
+
+            <p>
+                The analysis and design phase was organized
+                into three major milestones, each building
+                upon the findings and documentation of
+                the previous milestone.
+            </p>
+
+            <h3>Milestone 1 — Project Initiation</h3>
+
+            <p>
+                Established the project team, team charter,
+                client background, project objectives,
+                and initial feasibility considerations.
+            </p>
+
+            <h3>Milestone 2 — Requirements Analysis</h3>
+
+            <p>
+                Established the project timeline, identified
+                business problems and opportunities, documented
+                requirements, and defined the project scope.
+            </p>
+
+            <h3>Milestone 3 — Process Modeling and Design</h3>
+
+            <p>
+                Developed current and proposed system models,
+                examined system outputs, and evaluated the
+                proposed design against established requirements.
+            </p>
+
+            <p>
+                Project scheduling was supported through
+                GanttProject, while regular team discussions
+                and client communication helped coordinate
+                responsibilities and clarify requirements.
+            </p>
+
+        </section>
+
+        <!-- Individual Contributions -->
+        <section id="contributions">
+
+            <h2>My Role and Contributions</h2>
+
+            <p>
+                As a member of the project team, my
+                contributions focused on systems analysis,
+                technical documentation, process modeling,
+                project planning, and the integration of
+                individual contributions into consistent
+                project deliverables.
+            </p>
+
+            <p>
+                My responsibilities included analyzing
+                the existing system, developing and refining
+                system diagrams, organizing project
+                documentation, and contributing to
+                requirements discussions.
+            </p>
+
+            <p>
+                I also participated in reviewing project
+                deliverables to maintain consistency
+                between documented requirements, system
+                models, and the overall project objectives.
+            </p>
+
+        </section>
+
+        <!-- Lessons Learned -->
+        <section id="lessons">
+
+            <h2>Lessons Learned</h2>
+
+            <h3>Requirements and System Design</h3>
+
+            <p>
+                This project reinforced the importance
+                of establishing clear requirements before
+                making significant design decisions.
+                Assumptions and unresolved questions can
+                influence multiple areas of a system and
+                should be identified early in development.
+            </p>
+
+            <h3>Client Communication</h3>
+
+            <p>
+                Working with a client demonstrated the
+                importance of asking focused questions,
+                confirming interpretations, and maintaining
+                communication throughout the analysis
+                and design process.
+            </p>
+
+            <h3>Team Collaboration</h3>
+
+            <p>
+                Collaborative development requires more
+                than dividing responsibilities between
+                team members. Consistent terminology,
+                communication, documentation standards,
+                and regular review are important for
+                maintaining a cohesive project.
+            </p>
+
+            <h3>Technical Documentation</h3>
+
+            <p>
+                Developing multiple forms of system
+                documentation demonstrated how different
+                models can communicate different aspects
+                of the same system while supporting
+                design validation and future implementation.
+            </p>
+
+        </section>
+
+        <!-- Project Status -->
+        <section id="status">
+
+            <h2>Project Status and Future Development</h2>
+
+            <p>
+                The initial analysis and design phase has
+                established the requirements, project scope,
+                and system models necessary to support
+                subsequent development.
+            </p>
+
+            <p>
+                Future work will focus on implementing
+                the proposed application, establishing
+                database functionality, validating accounting
+                calculations, testing system behavior,
+                and preparing the application for deployment.
+            </p>
+
+        </section>
+
+        <!-- Navigation -->
+        <section>
+
+            <p>
+                <a href="../projects.html">
+                    Back to Projects
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Matthew Willms</p>
+    </footer>
+
+</body>
+
+</html>
