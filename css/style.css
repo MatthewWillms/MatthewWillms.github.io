@@ -96,7 +96,7 @@ header {
     text-align: center;
 
     background-color: var(--primary);
-    background-image: url("../assets/images/header-banner.png");
+    background-image: url("../assets/images/header-banner.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
