@@ -31,47 +31,75 @@
 
     <main>
 
-        <section>
+        <!-- Welcome -->
+        <section id="welcome">
+
             <h2>Welcome</h2>
 
             <p>
                 Welcome to my professional and academic portfolio.
                 Here you can explore my technical experience,
                 programming work, software development projects,
-                and personal interests. (The style won't remain this boring, I promise.)
+                and personal interests.
             </p>
+
         </section>
 
-        <section>
+        <!-- Featured Projects -->
+        <section id="featured-projects">
+
             <h2>Featured Projects</h2>
 
-            <article>
-                <h3>Grain Storage Inventory Display</h3>
+            <div class="project-grid">
 
-                <p>
-                    A full-stack application developed to visualize
-                    agricultural inventory across multiple storage
-                    locations.
-                </p>
+                <!-- Grain Storage Inventory Display -->
+                <article class="project-card">
 
-                <a href="projects/grain-storage.html">
-                    View Project
-                </a>
-            </article>
+                    <a href="projects/grain-storage.html">
+                        <img src="assets/images/storage-display/storage-map.png"
+                             alt="Interactive grain storage inventory map">
+                    </a>
 
-            <article>
-                <h3>Multi-Company Prepaid Expense Management System</h3>
+                    <h3>Grain Storage Inventory Display</h3>
 
-                <p>
-                    A client-based academic project focused on
-                    requirements gathering, systems analysis,
-                    and application design.
-                </p>
+                    <p>
+                        A full-stack application developed to visualize
+                        agricultural inventory across multiple storage
+                        locations.
+                    </p>
 
-                <a href="projects/prepaid-expenses.html">
-                    View Project
-                </a>
-            </article>
+                    <a class="project-link"
+                       href="projects/grain-storage.html">
+                        View Project
+                    </a>
+
+                </article>
+
+                <!-- PACE -->
+                <article class="project-card">
+
+                    <a href="projects/prepaid-expenses.html">
+                        <img src="assets/images/prepaid-expenses/current-system-dfd.png"
+                             alt="Data flow diagram illustrating prepaid expense management processes">
+                    </a>
+
+                    <h3>PACE — Prepaid Amortization Control Environment</h3>
+
+                    <p>
+                        A client-based academic project focused on
+                        requirements gathering, systems analysis,
+                        and the design of a multi-company prepaid
+                        expense management system.
+                    </p>
+
+                    <a class="project-link"
+                       href="projects/prepaid-expenses.html">
+                        View Project
+                    </a>
+
+                </article>
+
+            </div>
 
         </section>
 
