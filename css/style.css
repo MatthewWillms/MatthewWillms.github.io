@@ -748,6 +748,109 @@ footer p {
     margin: 0;
 }
 
+/* ==================================================
+   Large Desktop Scaling
+   ================================================== */
+
+@media (min-width: 2000px) {
+
+    html {
+        font-size: 110%;
+    }
+
+    body {
+        font-size: 1rem;
+    }
+
+    main {
+        max-width: 1210px;
+        margin: 44px auto;
+    }
+
+    main > section {
+        padding: 31px 35px;
+    }
+
+    header {
+        min-height: 231px;
+    }
+
+    .project-card > a:first-child {
+        max-width: 286px;
+    }
+
+    .project-card img {
+        height: 149px;
+    }
+
+    .video-showcase video {
+        max-width: 374px;
+    }
+}
+
+@media (min-width: 2400px) {
+
+    html {
+        font-size: 120%;
+    }
+
+    main {
+        max-width: 1320px;
+        margin: 48px auto;
+    }
+
+    main > section {
+        padding: 34px 38px;
+    }
+
+    header {
+        min-height: 252px;
+    }
+
+    .project-card > a:first-child {
+        max-width: 312px;
+    }
+
+    .project-card img {
+        height: 162px;
+    }
+
+    .video-showcase video {
+        max-width: 408px;
+    }
+}
+
+@media (min-width: 3200px) {
+
+    html {
+        font-size: 130%;
+    }
+
+    main {
+        max-width: 1430px;
+        margin: 52px auto;
+    }
+
+    main > section {
+        padding: 36px 42px;
+    }
+
+    header {
+        min-height: 273px;
+    }
+
+    .project-card > a:first-child {
+        max-width: 338px;
+    }
+
+    .project-card img {
+        height: 176px;
+    }
+
+    .video-showcase video {
+        max-width: 442px;
+    }
+}
 
 /* ==================================================
    Tablet and Mobile Layout
